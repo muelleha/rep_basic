@@ -1,10 +1,14 @@
 name: basic
-env:
-  COMMIT_MSG: ${{ github.event.head_commit.message }}
-on: { push:  , workflow_dispatch: }
+
+on:
+  push: # Startet den Workflow bei jedem Push in das Repository
+  workflow_dispatch:
+
 jobs:
   log:
     runs-on: ubuntu-latest # Nutzt einen virtuellen Ubuntu-Server von GitHub
+    env:
+      COMMIT_MSG: ${{ github.event.head_commit.message }}
     steps:
       - run: echo "::notice::Trigger    ':' '${{ github.event_name }} event."
       - run: echo "::notice::OS         ':' '${{ runner.os }}"
