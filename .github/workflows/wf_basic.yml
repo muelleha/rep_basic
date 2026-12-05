@@ -1,9 +1,7 @@
 name: basic
 env:
   COMMIT_MSG: ${{ github.event.head_commit.message }}
-on:
-  push: # Startet den Workflow bei jedem Push in das Repository
-  workflow_dispatch: # ERMÖGLICHT DEN MANUELLEN START
+on: { push:  , workflow_dispatch: }
 jobs:
   log:
     runs-on: ubuntu-latest # Nutzt einen virtuellen Ubuntu-Server von GitHub
