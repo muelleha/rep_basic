@@ -8,8 +8,9 @@ jobs:
   log:
     runs-on: ubuntu-latest # Nutzt einen virtuellen Ubuntu-Server von GitHub
     steps:
-      - run: echo "::notice::The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "::notice::This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "::notice::The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}"
+      - run: echo "::notice::Trigger    ':' '${{ github.event_name }} event."
+      - run: echo "::notice::OS         ':' '${{ runner.os }}"
+      - run: echo "::notice::Branch     ':' '${{ github.ref }}"
+      - run: echo "::notice::Repository ':' ${{ github.repository }}"
       - run: |
-          echo "::notice::Die Commit-Nachricht lautet: $COMMIT_MSG"
+          echo "::notice::Commit-Message: $COMMIT_MSG"
