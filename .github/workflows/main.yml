@@ -1,0 +1,38 @@
+name: Commit-Summary
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Repository laden
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      # 2. Daten auslesen und als Markdown-Tabelle schreiben
+      - name: Job Summary erstellen
+        run: |
+          AUTHOR=$(git log -1 --pretty=format:"%an")
+          EMAIL=$(git log -1 --pretty=format:"%ae")
+          DATE=$(git log -1 --pretty=format:"%ad" --date=format:"%d.%m.%Y %H:%M:%S")
+          HASH_SHORT=$(git log -1 --pretty=format:"%h")
+          HASH_FULL=$(git log -1 --pretty=format:"%H")
+          SUBJECT=$(git log -1 --pretty=format:"%s")
+          FILES=$(git diff-tree --no-commit-id --name-only -r HEAD | tr '\n' ' ')
+
+          cat <<EOF >> $GITHUB_STEP_SUMMARY
+          ### 📋 Commit-Übersicht
+
+          | Eigenschaft | Wert |
+          | :--- | :--- |
+          | **Auslöser** | \`${{ github.event_name }}\` |
+          | **Branch** | \`${{ github.ref_name }}\` |
+          | **Autor** | $AUTHOR (<$EMAIL>) |
+          | **Datum** | $DATE |
+          | **Commit-Hash** | [\`$HASH_SHORT\`](${{ github.server_url }}/${{ github.repository }}/commit/$HASH_FULL) |
+          | **Nachricht** | $SUBJECT |
+          | **Geänderte Dateien** | \`$FILES\` |
+          EOF
+
