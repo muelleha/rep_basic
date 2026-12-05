@@ -8,7 +8,6 @@ jobs:
   log:
     runs-on: ubuntu-latest # Nutzt einen virtuellen Ubuntu-Server von GitHub
     steps:
-      - name: Logs ausgeben
       - run: echo "::notice::Trigger    ':' '${{ github.event_name }} event."
       - run: echo "::notice::OS         ':' '${{ runner.os }}"
       - run: echo "::notice::Branch     ':' '${{ github.ref }}"
