@@ -1,5 +1,5 @@
 Das ist ein Test der readme
-- [ ] issue ausporbieren
-- [ ] user benachrichtigen
-- [ ] label
-- [ ] links
+- [ ] Issue Handling gemäß GitHub Buch
+- [ ] User benachrichtigen
+- [ ] Label
+- [ ] Links
